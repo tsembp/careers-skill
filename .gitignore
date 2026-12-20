@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Personal data belongs in ~/Documents/Careers/.careers/, never in this repo.
+.careers/
+config.json
+profile.md
+career-facts.md
+job-leads.md
+*.tsv
+*.pdf
