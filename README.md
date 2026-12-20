@@ -61,6 +61,15 @@ You only need these for the CV and cover-letter PDFs. Everything else works with
 
 On Fedora use `sudo dnf install poppler-utils`. If Tectonic is installed somewhere unusual, set `TECTONIC=/path/to/tectonic`.
 
+**Mac without Homebrew (no admin password needed):**
+
+```bash
+mkdir -p ~/.local/bin && cd ~/.local/bin && curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+python3 -m pip install --user reportlab pypdf
+```
+
+Then use `TECTONIC=~/.local/bin/tectonic` (or add `~/.local/bin` to your PATH). Without Poppler, the CV script checks pages with `pypdf`, and PDF previews can be made with the built-in `sips -s format png file.pdf --out file.png`. If `python3` asks to install the Command Line Tools, accept; that is Apple's own installer.
+
 ## What's in here
 
 ```

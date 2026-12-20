@@ -74,7 +74,7 @@ When the conversation gives a new confirmed fact, preference, decision or outcom
 
 - Compile CVs: `<skill>/scripts/build_cv.sh <file.tex> <output_dir>` (needs Tectonic, plus `pdfinfo`/`pdftotext` from Poppler). Never run bare `pdflatex` unless the user says they have it.
 - Build letters: `python3 <skill>/scripts/build_letter.py <letter.json> <out.pdf>` (needs `reportlab`; reads name and contact lines from `config.json`).
-- Check the pages and text of any PDF with `pdfinfo` and `pdftotext <file> -`. Look at a rendered PNG (`pdftoppm -png -r 70`) before calling a layout done.
+- Check the pages and text of any PDF with `pdfinfo` and `pdftotext <file> -`. Look at a rendered PNG (`pdftoppm -png -r 70`) before calling a layout done. Without Poppler, use `pypdf` for text and pages, and on macOS `sips -s format png <file.pdf> --out <file.png>` for the preview.
 - LinkedIn feed: `python3 -I <skill>/scripts/linkedin_jobs.py --search <name>` (searches saved in `config.json` during onboarding; `--list` shows them), or `-k <keywords> -l <location> [--level ... --type ... --workplace ... --age day|week|month --pages N]`. Public logged-out feed only; prints a markdown table with an "In tracker" flag. It rate-limits (HTTP 429): stop, do not loop. Results are leads, never proof a role is open.
 - Web research: employer careers pages first, then the web. Use a web-fetch tool or agent for pages you cannot read directly, and say when a page did not load.
 - If a tool is missing, say which and give the install command from the README; do not silently skip the step.

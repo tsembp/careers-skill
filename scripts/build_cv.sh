@@ -16,9 +16,17 @@ TECTONIC="${TECTONIC:-$(command -v tectonic || true)}"
   echo "tectonic not found. Install it (see README) or set TECTONIC=/path/to/tectonic." >&2
   exit 1
 }
-for tool in pdfinfo pdftotext; do
-  command -v "$tool" >/dev/null || { echo "$tool not found. Install Poppler (see README)." >&2; exit 1; }
-done
+# Page and text checks use Poppler, or the pypdf Python package when Poppler is missing.
+if command -v pdfinfo >/dev/null && command -v pdftotext >/dev/null; then
+  pages() { pdfinfo "$1" | awk '/^Pages:/{print $2}'; }
+  text() { pdftotext "$1" -; }
+elif python3 -c 'import pypdf' 2>/dev/null; then
+  pages() { python3 -c 'import sys, pypdf; print(len(pypdf.PdfReader(sys.argv[1]).pages))' "$1"; }
+  text() { python3 -c 'import sys, pypdf; print("\n".join(p.extract_text() or "" for p in pypdf.PdfReader(sys.argv[1]).pages))' "$1"; }
+else
+  echo "Need Poppler (pdfinfo, pdftotext) or the pypdf Python package to check the PDF (see README)." >&2
+  exit 1
+fi
 
 NAME="$(basename "$SRC" .tex)"
 WORK="$(mktemp -d)"
@@ -42,8 +50,8 @@ sed -E \
 }
 
 cp "$WORK/$NAME.pdf" "$OUT/$NAME.pdf"
-PAGES="$(pdfinfo "$OUT/$NAME.pdf" | awk '/^Pages:/{print $2}')"
-LIGS="$(pdftotext "$OUT/$NAME.pdf" - | grep -c $'\xef\xac' || true)"
+PAGES="$(pages "$OUT/$NAME.pdf")"
+LIGS="$(text "$OUT/$NAME.pdf" | grep -c $'\xef\xac' || true)"
 echo "built: $OUT/$NAME.pdf  pages=$PAGES  ligature-glyphs=$LIGS"
 [ "$PAGES" = "1" ] || echo "WARNING: CV is $PAGES pages; it must be 1 unless the user chose otherwise." >&2
 [ "$LIGS" = "0" ] || echo "WARNING: ligature glyphs found in extracted text." >&2
