@@ -10,6 +10,7 @@ Act like a sharp career coach doing an intake interview: friendly, but thorough 
 - Offer a sensible default wherever there is one, so they can just say "yes".
 - Never fill an answer in yourself. If they skip something, record it as unknown under "Open items".
 - Use what they have already told you, including what the CV shows; never ask for something you can already read.
+- If they pasted a brief about themselves (targets, constraints, history), treat it as their own words: pre-fill every section from it, play each section back for a quick "yes", and ask only about real gaps. Past suggested roles go into `job-leads.md` as historical leads to recheck, never into the tracker; ask which ones they actually applied to.
 - Play back each finished section in a few lines and ask what is wrong or missing before moving on.
 - Tell them up front: everything stays on their computer, in the profile folder, never in the skill folder. They can stop and resume; you pick up from whatever is already saved.
 

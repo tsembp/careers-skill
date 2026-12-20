@@ -21,6 +21,12 @@ Then open Claude Code anywhere and type `/careers`, or just paste a job posting.
 
 To update later: `git -C ~/.claude/skills/careers pull`.
 
+**Codex:** clone into Codex's skills folder instead, then restart Codex and invoke it with `$careers` (or pick it from `/skills`):
+
+```bash
+git clone https://github.com/tsembp/careers-skill.git ~/.codex/skills/careers
+```
+
 ## First run: the setup interview
 
 On first use the skill notices you have no profile yet and interviews you (about 10 to 15 minutes). It asks about:
